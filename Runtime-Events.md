@@ -6,24 +6,46 @@ Use it when vocabulary should drive event matching, analytics routing, UI state 
 
 ## Basic Event Stream
 
+The ordinary spelling uses `send` and `subscribe` directly:
+
 ```swift
 import SwiftLexicon
 
 let events = Events()
 
-let subscription = commerce.ux.type.action >> events.then { event in
+let subscription = events.subscribe(where: { event in
+	event.is(commerce.ux.type.action)
+}) { event in
 	print(event.description)
 }
 
-commerce.ui.product.card.buy >> events
+await events.send(Event(commerce.ui.product.card.buy)).value
 
 subscription.cancel()
 events.finish()
 ```
 
+The `>>` operator is sugar for the same pattern:
+
+```swift
+let subscription = commerce.ux.type.action >> events.then { event in
+	print(event.description)
+}
+
+commerce.ui.product.card.buy >> events
+```
+
+Use the explicit `send` form when you want to await delivery ordering with `.value`; the operator form is for fire-and-forward ergonomics.
+
 ## Keyed Events
 
 Generated lemmas can carry keyed values:
+
+```swift
+await events.send(Event(commerce.ui.product.card.buy["birthday_001"])).value
+```
+
+The operator sugar is:
 
 ```swift
 commerce.ui.product.card.buy["birthday_001"] >> events
@@ -32,18 +54,32 @@ commerce.ui.product.card.buy["birthday_001"] >> events
 The payload is JSON-backed. Decode it through `JSONDecoder`:
 
 ```swift
-let subscription = commerce.ui.product.card.buy >> events.then { event in
-	let value: String = try event[type: String.self]
+let subscription = events.subscribe(where: { event in
+	event.is(commerce.ui.product.card.buy)
+}) { event in
+	guard let value: String = try? event[type: String.self] else {
+		return
+	}
 	print(value)
 }
 ```
 
 ## Match by Type
 
-If a generated lemma is typed as `commerce.ux.type.action`, you can subscribe to the type:
+If generated lemmas conform to the generated `I_commerce_ux_type_action` protocol, subscribe to that type for broad handling:
 
 ```swift
-let subscription = commerce.ux.type.action >> events.then { event in
+let subscription = events.subscribe(where: { event in
+	event.is(I_commerce_ux_type_action.self)
+}) { event in
+	print("action:", event.description)
+}
+```
+
+The operator sugar is:
+
+```swift
+let subscription = I_commerce_ux_type_action.self >> events.then { event in
 	print("action:", event.description)
 }
 ```
