@@ -4,6 +4,7 @@
 - [Quick Start](Quick-Start)
 - [Core Concepts](Core-Concepts)
 - [Gardening Philosophy](Gardening-Philosophy)
+- [Vocabulary Workflows](Vocabulary-Gardening-Workflows)
 - [Document Syntax](Document-Syntax)
 - [Composition and Imports](Composition-and-Imports)
 - [Commerce Example](Example-Commerce-Vocabulary)

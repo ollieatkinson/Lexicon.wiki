@@ -9,6 +9,7 @@ Use the README as the short project overview. Use this wiki when you need step-b
 - [Quick Start](Quick-Start) - create a lexicon, validate it, search it, generate code, and enable editor support.
 - [Core Concepts](Core-Concepts) - document, graph, lexicon, lemma, type, synonym, default, note, and comment.
 - [Gardening Philosophy](Gardening-Philosophy) - how Lexicon turns the Garden manifesto into documentation and tooling practice.
+- [Vocabulary Workflows](Vocabulary-Gardening-Workflows) - before/after refactors, review checklists, semantic UI, analytics, support, operations, and proposal templates.
 - [Document Syntax](Document-Syntax) - every TaskPaper-style construct with examples.
 - [Composition and Imports](Composition-and-Imports) - split a vocabulary across files without losing meaning.
 - [CLI Reference](CLI-Reference) - validation, linting, search, tree views, refs, formatting, diffs, edits, and the REPL.

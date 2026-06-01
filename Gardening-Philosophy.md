@@ -98,14 +98,8 @@ When reviewing a lexicon change, ask:
 - Will generated code make the vocabulary easier to use, or is more editor/search support needed?
 - Are notes written for domain readers and comments written for maintainers?
 
-## Where the Wiki Can Go Further
+## Workflow Guides
 
-The current wiki now covers the philosophy explicitly, but there is still room to deepen it with:
+The philosophy becomes useful when it shapes everyday vocabulary work. [Vocabulary Gardening Workflows](Vocabulary-Gardening-Workflows) collects the practical side: before/after refactors, domain-owner review checklists, analytics, support, semantic UI and operations examples, a decision guide for types/synonyms/imports/roots, and a proposal template.
 
-- worked before/after vocabulary refactors
-- domain-owner review checklists
-- examples for analytics, support, design systems, and operations
-- a guide for deciding between type, synonym, import, and new root
-- contribution templates for vocabulary proposals
-
-Those should be added as real workflows emerge, not as abstract doctrine. In Garden terms, the wiki itself should be cultivated from use.
+That page should keep growing from real implementation practice. In Garden terms, the wiki itself should be cultivated from use.
