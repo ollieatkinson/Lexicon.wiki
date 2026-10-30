@@ -120,3 +120,47 @@ External references are reported as diagnostics. Lexicon adds imports where it c
 ## Import Safety
 
 The file import resolver resolves local imports relative to the base URL of the source lexicon. Remote imports are intentionally restricted to HTTP(S). Do not depend on arbitrary local absolute paths in project lexicons; keep imports relative to the root lexicon directory.
+
+## Composition precedence
+
+Imports compose in declaration order, followed by the source document. Later default values override earlier ones. For example, `composition-base.lexicon` contains:
+
+<!-- lexicon-contract:composition-base -->
+```taskpaper
+commerce:
+	status:
+		? "base"
+```
+`composition-overlay.lexicon` contains:
+
+<!-- lexicon-contract:composition-overlay -->
+```taskpaper
+commerce:
+	status:
+		? "overlay"
+```
+The source document imports both files and supplies a local value:
+
+<!-- lexicon-contract:composition-root -->
+```taskpaper
+@ ./composition-base.lexicon
+@ ./composition-overlay.lexicon
+
+commerce:
+	status:
+		? "local"
+```
+The resulting default and precedence order are:
+
+<!-- lexicon-contract:composition-expected -->
+```json
+{
+  "path": "commerce.status",
+  "value": "local",
+  "precedence": [
+    "composition-base.lexicon",
+    "composition-overlay.lexicon",
+    "source document"
+  ]
+}
+```

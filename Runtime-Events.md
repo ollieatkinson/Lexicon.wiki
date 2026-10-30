@@ -6,23 +6,24 @@ Use it when vocabulary should drive event matching, analytics routing, UI state 
 
 ## Basic Event Stream
 
-The ordinary spelling uses `send` and `subscribe` directly:
+Use `on` to observe matching events and `send` to submit them. Finish the stream and wait for the observer to drain before cancelling it:
 
+<!-- lexicon-contract:runtime-events-basic -->
 ```swift
 import SwiftLexicon
 
 let events = Events()
 
-let subscription = events.subscribe(where: { event in
-	event.is(commerce.ux.type.action)
+let observer = events.on(where: { event in
+	event.matches(I_commerce_ux_type_action.self)
 }) { event in
 	print(event.description)
 }
 
-await events.send(Event(commerce.ui.product.card.buy)).value
-
-subscription.cancel()
+try events.send(Event(commerce.ui.product.card.buy))
 events.finish()
+await observer.wait()
+observer.cancel()
 ```
 
 The `>>` operator is sugar for the same pattern:

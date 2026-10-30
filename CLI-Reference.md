@@ -146,3 +146,30 @@ quit
 ```
 
 Use `--json` when a tool or editor is driving the session.
+
+## Validation automation contract
+
+Both commands validate the composed document by default. Use `--source-only` to inspect only the source document. Automation can rely on these exit codes and output channels:
+
+<!-- lexicon-contract:cli-validation-contract -->
+```json
+{
+  "commands": {
+    "validate": {
+      "input": "composed document",
+      "successExitStatus": 0,
+      "invalidExitStatus": 1,
+      "standardOutput": "JSON result and document diagnostics",
+      "standardError": "usage and command execution errors"
+    },
+    "lint": {
+      "input": "composed document",
+      "successExitStatus": 0,
+      "invalidExitStatus": 1,
+      "standardOutput": "JSON result and document diagnostics",
+      "standardError": "usage and command execution errors"
+    }
+  },
+  "sourceOnlyOption": "--source-only"
+}
+```

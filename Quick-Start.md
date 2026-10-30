@@ -35,6 +35,7 @@ If you do not want to copy the binary, configure your editor with the absolute p
 
 Create `commerce.lexicon`. Indentation is significant and uses tabs.
 
+<!-- lexicon-contract:quick-start-commerce -->
 ```taskpaper
 # Shared commerce vocabulary.
 > API, UI, analytics, and support can keep local words while sharing meaning.
@@ -112,6 +113,7 @@ The `-o`/`--output` value is a path without the final extension. Lexicon appends
 
 Create `lexicon-lsp.json` at the workspace root:
 
+<!-- lexicon-contract:quick-start-lsp -->
 ```json
 {
   "lexicon": "commerce.lexicon"
